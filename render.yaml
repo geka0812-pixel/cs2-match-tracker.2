@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: cs2-match-tracker-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: APP_BASE_URL
+        sync: false
+      - key: STEAM_RETURN_URL
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: LEETIFY_API_TOKEN
+        sync: false
+  - type: web
+    name: cs2-match-tracker-pwa
+    runtime: static
+    rootDir: public
+    buildCommand: echo "Static PWA ready"
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
